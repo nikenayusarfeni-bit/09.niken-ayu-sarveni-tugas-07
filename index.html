@@ -5,27 +5,43 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>INTRAVA — Inventory &amp; Trading Application</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23be185d'/%3E%3Cstop offset='100%25' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cline x1='16' y1='8.5' x2='16' y2='23.5' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3Cline x1='12.5' y1='8.5' x2='19.5' y2='8.5' stroke='white' stroke-width='2.3' stroke-linecap='round'/%3E%3Cline x1='12.5' y1='23.5' x2='19.5' y2='23.5' stroke='white' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpolyline points='9.5,13 6.8,16 9.5,19' fill='none' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='22.5,13 25.2,16 22.5,19' fill='none' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='5.5' r='1.4' fill='white'/%3E%3C/svg%3E" />
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%239d174d'/%3E%3Cstop offset='55%25' stop-color='%23db2777'/%3E%3Cstop offset='100%25' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3ClinearGradient id='gd' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fffbeb'/%3E%3Cstop offset='45%25' stop-color='%23fde68a'/%3E%3Cstop offset='100%25' stop-color='%23d4af37'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='12' fill='url(%23bg)'/%3E%3Ccircle cx='20' cy='20' r='14.5' fill='none' stroke='url(%23gd)' stroke-width='1.5'/%3E%3Cpath d='M20 9.5 L20 30.5 M15.5 10.5 Q20 12 24.5 10.5 M15.5 29.5 Q20 28 24.5 29.5' fill='none' stroke='url(%23gd)' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M12 15 Q8.5 20 12 25 M28 15 Q31.5 20 28 25' fill='none' stroke='url(%23gd)' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M20 4.5 L21 7 L23.5 8 L21 9 L20 11.5 L19 9 L16.5 8 L19 7 Z' fill='%23fef3c7'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
+  <!-- Latar Glitter & Ornamen Mengambang -->
+  <div id="ambient-glitter" class="ambient-glitter" aria-hidden="true"></div>
+
   <!-- Halaman Login Simulasi Role -->
   <div id="login-screen" class="login-screen">
     <div class="login-container">
       <div class="login-brand-panel">
         <div class="brand-logo-wrap">
           <div class="brand-icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round"
-              stroke-linejoin="round">
-              <rect x="2.5" y="2.5" width="27" height="27" rx="8.5" stroke-width="2.1" />
-              <line x1="16" y1="9" x2="16" y2="23.5" stroke-width="2.6" />
-              <line x1="12.5" y1="9" x2="19.5" y2="9" stroke-width="2.3" />
-              <line x1="12.5" y1="23.5" x2="19.5" y2="23.5" stroke-width="2.3" />
-              <polyline points="9.5,13 6.8,16 9.5,19" stroke-width="2.1" />
-              <polyline points="22.5,13 25.2,16 22.5,19" stroke-width="2.1" />
-              <circle cx="16" cy="5.6" r="1.3" fill="currentColor" stroke="none" />
+            <svg width="36" height="36" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="intravaGoldLg" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fffbeb" />
+                  <stop offset="35%" stop-color="#fde68a" />
+                  <stop offset="70%" stop-color="#d4af37" />
+                  <stop offset="100%" stop-color="#f59e0b" />
+                </linearGradient>
+              </defs>
+              <circle cx="22" cy="22" r="18.5" stroke="url(#intravaGoldLg)" stroke-width="1.3" stroke-dasharray="3 2.5" opacity="0.85" />
+              <circle cx="22" cy="22" r="15.2" stroke="url(#intravaGoldLg)" stroke-width="1.7" />
+              <path d="M12.5 16.5C9.5 19.5 9.5 24.5 12.5 27.5" stroke="url(#intravaGoldLg)" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M31.5 16.5C34.5 19.5 34.5 24.5 31.5 27.5" stroke="url(#intravaGoldLg)" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M22 12.5V31.5" stroke="url(#intravaGoldLg)" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M16.5 13C19.5 14.3 24.5 14.3 27.5 13" stroke="url(#intravaGoldLg)" stroke-width="2" stroke-linecap="round" />
+              <path d="M16.5 31C19.5 29.7 24.5 29.7 27.5 31" stroke="url(#intravaGoldLg)" stroke-width="2" stroke-linecap="round" />
+              <path d="M22 5.2L22.9 7.5L25.2 8.4L22.9 9.3L22 11.6L21.1 9.3L18.8 8.4L21.1 7.5L22 5.2Z" fill="#fffbeb" />
+              <circle cx="8.5" cy="12" r="1.1" fill="#fde68a" />
+              <circle cx="35.5" cy="32" r="1.1" fill="#fde68a" />
             </svg>
           </div>
           <div>
@@ -126,15 +142,21 @@
       <div class="sidebar-header">
         <div class="sidebar-brand">
           <div class="brand-icon small" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round"
-              stroke-linejoin="round">
-              <rect x="2.5" y="2.5" width="27" height="27" rx="8.5" stroke-width="2.2" />
-              <line x1="16" y1="9" x2="16" y2="23.5" stroke-width="2.8" />
-              <line x1="12.5" y1="9" x2="19.5" y2="9" stroke-width="2.4" />
-              <line x1="12.5" y1="23.5" x2="19.5" y2="23.5" stroke-width="2.4" />
-              <polyline points="9.5,13 6.8,16 9.5,19" stroke-width="2.2" />
-              <polyline points="22.5,13 25.2,16 22.5,19" stroke-width="2.2" />
-              <circle cx="16" cy="5.6" r="1.4" fill="currentColor" stroke="none" />
+            <svg width="24" height="24" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="intravaGoldSm" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#b45309" />
+                  <stop offset="45%" stop-color="#d4af37" />
+                  <stop offset="100%" stop-color="#be185d" />
+                </linearGradient>
+              </defs>
+              <circle cx="22" cy="22" r="16.5" stroke="url(#intravaGoldSm)" stroke-width="2" />
+              <path d="M12.5 16.5C9.5 19.5 9.5 24.5 12.5 27.5" stroke="url(#intravaGoldSm)" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M31.5 16.5C34.5 19.5 34.5 24.5 31.5 27.5" stroke="url(#intravaGoldSm)" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M22 12.5V31.5" stroke="url(#intravaGoldSm)" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M16.5 13C19.5 14.5 24.5 14.5 27.5 13" stroke="url(#intravaGoldSm)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M16.5 31C19.5 29.5 24.5 29.5 27.5 31" stroke="url(#intravaGoldSm)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M22 5.2L23 7.6L25.4 8.6L23 9.6L22 12L21 9.6L18.6 8.6L21 7.6L22 5.2Z" fill="#d4af37" />
             </svg>
           </div>
           <div>

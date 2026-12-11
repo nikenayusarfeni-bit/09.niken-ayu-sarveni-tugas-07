@@ -5,9 +5,9 @@
    ========================================================================== */
 
 :root {
-  --bg: linear-gradient(155deg, #fbcfe8 0%, #fce7f3 45%, #ffffff 100%);
+  --bg: linear-gradient(155deg, #f9a8d4 0%, #fbcfe8 32%, #fdf2f8 68%, #ffffff 100%);
   --surface: #ffffff;
-  --surface-card: linear-gradient(180deg, #ffffff 0%, #fff4f9 100%);
+  --surface-card: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(253, 242, 248, 0.96) 100%);
   --surface-subtle: #fdf2f8;
   --border: #fbcfe8;
   --border-strong: #f9a8d4;
@@ -19,6 +19,16 @@
   --primary-hover: #be185d;
   --primary-soft: #fce7f3;
   --primary-text: #9d174d;
+
+  --gold: #d4af37;
+  --gold-light: #fef3c7;
+  --gold-mid: #f5d061;
+  --gold-dark: #926812;
+  --gold-border: rgba(212, 175, 55, 0.45);
+  --gold-gradient: linear-gradient(135deg, #fffbeb 0%, #fde68a 35%, #d4af37 72%, #b8860b 100%);
+
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   --emerald: #059669;
   --emerald-soft: #d1fae5;
@@ -39,12 +49,12 @@
   --sidebar-w: 268px;
   --topbar-h: 64px;
   --bottom-nav-h: 64px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --shadow-sm: 0 2px 6px rgba(219, 39, 119, 0.08);
-  --shadow-md: 0 6px 18px rgba(219, 39, 119, 0.12);
-  --shadow-lg: 0 16px 38px rgba(157, 23, 77, 0.22);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 3px 10px rgba(219, 39, 119, 0.09), 0 1px 3px rgba(212, 175, 55, 0.12);
+  --shadow-md: 0 10px 26px rgba(219, 39, 119, 0.14), 0 2px 8px rgba(212, 175, 55, 0.16);
+  --shadow-lg: 0 20px 48px rgba(157, 23, 77, 0.24), 0 4px 16px rgba(212, 175, 55, 0.22);
 }
 
 *,
@@ -57,7 +67,8 @@ html,
 body {
   margin: 0;
   padding: 0;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   background: var(--bg);
   background-attachment: fixed;
   color: var(--text);
@@ -118,11 +129,31 @@ body {
 }
 
 .btn-primary {
-  background: var(--primary);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #be185d 0%, #db2777 52%, #ec4899 100%);
+  border: 1px solid rgba(253, 230, 138, 0.55);
   color: #fff;
+  box-shadow: 0 6px 18px rgba(219, 39, 119, 0.26), inset 0 1px 0 rgba(255, 251, 235, 0.35);
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 251, 235, 0.42), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
 }
 .btn-primary:hover:not(:disabled) {
-  background: var(--primary-hover);
+  background: linear-gradient(135deg, #9d174d 0%, #be185d 55%, #db2777 100%);
+  box-shadow: 0 8px 22px rgba(190, 24, 93, 0.32), 0 0 12px rgba(212, 175, 55, 0.3);
+}
+.btn-primary:hover:not(:disabled)::after {
+  left: 130%;
 }
 
 .btn-emerald {
@@ -274,75 +305,111 @@ textarea {
    ========================================================================== */
 
 .login-screen {
+  position: relative;
+  z-index: 1;
   min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: linear-gradient(135deg, #ec4899 0%, #f472b6 36%, #fbcfe8 72%, #ffffff 100%);
+  background: radial-gradient(circle at 15% 15%, rgba(254, 243, 199, 0.48) 0%, transparent 38%),
+              linear-gradient(135deg, #ec4899 0%, #f472b6 34%, #fbcfe8 68%, #ffffff 100%);
 }
 
 .login-container {
+  position: relative;
   width: 100%;
-  max-width: 960px;
+  max-width: 970px;
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: 1.06fr 1fr;
   background: var(--surface-card);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
-  border: 1px solid var(--border-strong);
+  border: 1.5px solid var(--gold-border);
+  animation: cardFloatIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .login-brand-panel {
-  background: linear-gradient(155deg, #9d174d 0%, #db2777 52%, #ec4899 100%);
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 85% 12%, rgba(253, 230, 138, 0.24) 0%, transparent 42%),
+              linear-gradient(155deg, #831843 0%, #be185d 50%, #ec4899 100%);
   color: #fff;
   padding: 36px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
+  border-right: 1px solid rgba(253, 230, 138, 0.32);
+}
+
+.login-brand-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255, 251, 235, 0.65) 1px, transparent 1.5px),
+    radial-gradient(circle at 76% 30%, rgba(253, 230, 138, 0.75) 1.5px, transparent 2px),
+    radial-gradient(circle at 42% 72%, rgba(255, 255, 255, 0.6) 1px, transparent 1.5px),
+    radial-gradient(circle at 88% 82%, rgba(253, 230, 138, 0.7) 1.5px, transparent 2px);
+  background-size: 160px 160px;
+  opacity: 0.55;
+  pointer-events: none;
+  animation: glitterTwinkle 4.5s ease-in-out infinite alternate;
 }
 
 .brand-logo-wrap {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 14px;
 }
 
 .brand-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.22) 0%, rgba(253, 230, 138, 0.18) 100%);
+  border: 1.5px solid rgba(253, 230, 138, 0.6);
+  box-shadow: 0 8px 22px rgba(131, 24, 67, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
+  color: #fffbeb;
   flex-shrink: 0;
+  animation: gentleFloat 4.2s ease-in-out infinite;
 }
 
 .brand-icon.small {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: #ffffff;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #ffffff 0%, #fffbeb 100%);
   color: #be185d;
-  border: 1px solid #fbcfe8;
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.28);
+  animation: gentleFloat 5s ease-in-out infinite;
 }
 
 .brand-name {
   margin: 0;
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, #ffffff 0%, #fef3c7 50%, #fde68a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .brand-tagline {
   margin: 2px 0 0;
-  font-size: 12.5px;
-  color: #fce7f3;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fef3c7;
 }
 
 .brand-desc {
@@ -413,8 +480,10 @@ textarea {
 
 .login-header h2 {
   margin: 0 0 6px;
-  font-size: 22px;
+  font-family: var(--font-display);
+  font-size: 25px;
   font-weight: 700;
+  color: #9d174d;
 }
 
 .login-header p {
@@ -463,25 +532,25 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: 10px 12px;
+  padding: 10px 13px;
   border-radius: var(--radius-sm);
-  background: linear-gradient(90deg, #fce7f3 0%, #ffffff 100%);
-  border: 1.5px solid var(--border);
+  background: linear-gradient(90deg, #fce7f3 0%, #fffbeb 55%, #ffffff 100%);
+  border: 1.5px solid var(--gold-border);
   font-size: 12px;
   cursor: pointer;
-  transition: border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .account-guide-item:hover {
-  border-color: var(--primary);
-  box-shadow: var(--shadow-sm);
-  transform: translateY(-1px);
+  border-color: var(--gold);
+  box-shadow: 0 6px 16px rgba(219, 39, 119, 0.12), 0 0 0 1px rgba(212, 175, 55, 0.35);
+  transform: translateY(-2px);
 }
 
 .account-guide-item.selected {
   border-color: var(--primary);
-  background: linear-gradient(90deg, #fbcfe8 0%, #fff1f5 100%);
-  box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.14);
+  background: linear-gradient(90deg, #fbcfe8 0%, #fef3c7 60%, #ffffff 100%);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
 }
 
 .guide-role {
@@ -507,6 +576,8 @@ textarea {
    ========================================================================== */
 
 .app-shell {
+  position: relative;
+  z-index: 1;
   display: flex;
   min-height: 100dvh;
 }
@@ -517,13 +588,15 @@ textarea {
   left: 0;
   bottom: 0;
   width: var(--sidebar-w);
-  background: linear-gradient(180deg, #831843 0%, #be185d 48%, #db2777 100%);
+  background: radial-gradient(circle at 80% 8%, rgba(253, 230, 138, 0.22) 0%, transparent 40%),
+              linear-gradient(180deg, #831843 0%, #be185d 48%, #db2777 100%);
   color: #fff1f5;
   display: flex;
   flex-direction: column;
   z-index: 40;
   transition: transform 0.25s ease;
-  box-shadow: 4px 0 24px rgba(157, 23, 77, 0.18);
+  border-right: 1px solid rgba(253, 230, 138, 0.35);
+  box-shadow: 4px 0 28px rgba(157, 23, 77, 0.22);
 }
 
 .sidebar-header {
@@ -531,7 +604,7 @@ textarea {
   align-items: center;
   justify-content: space-between;
   padding: 18px 18px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(253, 230, 138, 0.28);
 }
 
 .sidebar-brand {
@@ -541,10 +614,14 @@ textarea {
 }
 
 .sidebar-title {
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: #fff;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, #ffffff 0%, #fef3c7 65%, #fde68a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .sidebar-subtitle {
@@ -637,10 +714,11 @@ textarea {
 }
 
 .nav-item.active {
-  background: #ffffff;
+  background: linear-gradient(90deg, #ffffff 0%, #fffbeb 100%);
   color: #be185d;
   font-weight: 700;
-  box-shadow: 0 3px 10px rgba(131, 24, 67, 0.18);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  box-shadow: 0 4px 12px rgba(131, 24, 67, 0.22);
 }
 
 .sidebar-footer {
@@ -696,9 +774,9 @@ textarea {
   top: 0;
   z-index: 20;
   min-height: var(--topbar-h);
-  background: linear-gradient(90deg, rgba(252, 231, 243, 0.94) 0%, rgba(255, 255, 255, 0.95) 100%);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border);
+  background: linear-gradient(90deg, rgba(252, 231, 243, 0.94) 0%, rgba(255, 251, 235, 0.92) 52%, rgba(255, 255, 255, 0.96) 100%);
+  backdrop-filter: blur(10px);
+  border-bottom: 1.5px solid var(--gold-border);
   padding: 10px 24px;
   display: flex;
   align-items: center;
@@ -720,8 +798,10 @@ textarea {
 
 .page-title {
   margin: 0;
-  font-size: 18px;
+  font-family: var(--font-display);
+  font-size: 20px;
   font-weight: 700;
+  color: #9d174d;
   line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
@@ -809,13 +889,19 @@ textarea {
 
 .kpi-card {
   background: var(--surface-card);
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--gold-border);
   border-radius: var(--radius-md);
   padding: 18px;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: 8px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
 }
 
 .kpi-top {
@@ -866,7 +952,7 @@ textarea {
 
 .card {
   background: var(--surface-card);
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--gold-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
@@ -875,6 +961,7 @@ textarea {
 .card-header {
   padding: 16px 20px;
   border-bottom: 1px solid var(--border);
+  background: linear-gradient(90deg, rgba(252, 231, 243, 0.5) 0%, rgba(255, 251, 235, 0.45) 100%);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -884,8 +971,10 @@ textarea {
 
 .card-title {
   margin: 0;
-  font-size: 15.5px;
+  font-family: var(--font-display);
+  font-size: 17px;
   font-weight: 700;
+  color: #9d174d;
 }
 
 .card-subtitle {
@@ -1374,6 +1463,7 @@ tbody tr:hover {
 
 /* Print Styles */
 @media print {
+  .ambient-glitter,
   .sidebar,
   .topbar,
   .mobile-bottom-nav,
@@ -1396,6 +1486,110 @@ tbody tr:hover {
   .card {
     border: none !important;
     box-shadow: none !important;
+  }
+}
+
+/* ==========================================================================
+   Ambient Glitter, Gold Shimmer & Floating Animations
+   ========================================================================== */
+
+.ambient-glitter {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glitter-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: 0.55;
+  will-change: transform;
+  animation: floatOrb var(--dur, 12s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+
+.glitter-orb.orb-pink {
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(244, 114, 182, 0.42));
+}
+
+.glitter-orb.orb-gold {
+  background: radial-gradient(circle at 30% 30%, rgba(255, 251, 235, 0.95), rgba(212, 175, 55, 0.36));
+}
+
+.glitter-sparkle {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+  animation:
+    floatDrift var(--float-dur, 9s) ease-in-out infinite alternate,
+    glitterTwinkle var(--twinkle-dur, 2.8s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes cardFloatIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes floatOrb {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -24px, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-14px, 18px, 0) scale(0.96);
+  }
+}
+
+@keyframes floatDrift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(var(--dx, 14px), var(--dy, -22px), 0) rotate(28deg);
+  }
+}
+
+@keyframes glitterTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-icon,
+  .login-container,
+  .login-brand-panel::before,
+  .glitter-orb,
+  .glitter-sparkle {
+    animation: none !important;
   }
 }
 
